@@ -342,7 +342,6 @@ scene.add(planet);
 // CONTROLS
 const keys = {};
 // FLIGHT PHYSICS
-
 const velocity = new THREE.Vector3(0, 0, 0);
 
 const acceleration = 8; // metres per second squared
@@ -515,40 +514,6 @@ function animate() {
 animate();
 
 
-  // ENGINE EFFECT
-  flames.forEach((flame, index) => {
-    flame.visible = thrust;
-
-    if (thrust) {
-      flame.scale.y = 0.8 + Math.random() * 0.5;
-    }
-  });
-
-  // STARS MOVE WHEN THRUST IS ACTIVE
-  if (thrust) {
-    stars.rotation.y += 0.0015;
-  }
-
-  // TELEMETRY
-  const degrees = (angle) =>
-    Math.round(THREE.MathUtils.radToDeg(angle)) + '°';
-
-  document.getElementById('pitch').textContent =
-    degrees(ship.rotation.x);
-
-  document.getElementById('yaw').textContent =
-    degrees(ship.rotation.y);
-
-  document.getElementById('roll').textContent =
-    degrees(ship.rotation.z);
-
-  document.getElementById('power').textContent =
-    thrust ? '100%' : '0%';
-
-  renderer.render(scene, camera);
-}
-
-animate();
 
 // RESPONSIVE WINDOW
 window.addEventListener('resize', () => {
